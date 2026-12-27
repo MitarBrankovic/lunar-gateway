@@ -3,7 +3,7 @@
 The single HTTP entry point to the control plane. Every `cockpit` command and
 every operator HTTP call lands here; the gateway translates it into a gRPC
 call to the owning service (Magnetar, Gravity, Kuiper, Quasar, Apollo, Oort,
-Meridian, Supernova) using **server reflection** — there is no hand-written
+Meridian, Supernova, Cosmicdust) using **server reflection** — there is no hand-written
 per-method proxying code. Routes are declared in config.
 
 ## Role in c12s

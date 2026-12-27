@@ -11,6 +11,7 @@ services:
   RateLimitService: rate_limiter_service:8080
   Gravity: agent_queue:50052
   Supernova: supernova:8090
+  Cosmicdust: cosmicdust:50051
 groups:
   core:
     v1:
@@ -225,3 +226,22 @@ groups:
         method_route: /images
         type: GET
         service: Supernova
+      # Cosmicdust log queries. The node is in the path; the filters (app,
+      # container, stream, contains, period, page_size, page_token) go in the
+      # JSON body, and nextPageToken of an answer continues a listing.
+      ListNodes:
+        method_route: /logs/nodes
+        type: GET
+        service: Cosmicdust
+      ListContainers:
+        method_route: /logs/nodes/{node}/containers
+        type: GET
+        service: Cosmicdust
+      GetLogs:
+        method_route: /logs/nodes/{node}
+        type: GET
+        service: Cosmicdust
+      GetEvents:
+        method_route: /logs/nodes/{node}/events
+        type: GET
+        service: Cosmicdust
